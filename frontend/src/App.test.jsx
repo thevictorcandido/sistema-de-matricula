@@ -1,15 +1,35 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 
-describe('App', () => {
-  it('exibe o título inicial do sistema', () => {
+describe('App e proteção de rotas', () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve({
+          ok: false,
+          status: 401,
+          text: () => Promise.resolve(JSON.stringify({ mensagem: 'Sessão não autenticada.' })),
+        }),
+      ),
+    )
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('redireciona visitante sem sessão para a tela Entrar', async () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/matricula']}>
         <App />
       </MemoryRouter>,
     )
-    expect(screen.getByRole('heading', { name: /Sistema de Matrículas/i })).toBeInTheDocument()
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
+    })
   })
 })
