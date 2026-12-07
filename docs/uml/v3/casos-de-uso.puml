@@ -1,0 +1,54 @@
+@startuml casos-de-uso
+title Sistema de Matrículas Universitárias - Casos de Uso (v3)
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Usuário" as Usuario
+actor "Secretaria" as Secretaria
+actor "Aluno" as Aluno
+actor "Professor" as Professor
+actor "Sistema de Cobranças" as Cobranca <<externo>>
+
+Usuario <|-- Secretaria
+Usuario <|-- Aluno
+Usuario <|-- Professor
+
+rectangle "Sistema de Matrículas" {
+  usecase "UC01 Autenticar-se\n(usuário e senha)" as UC01
+  usecase "UC02 Manter cursos" as UC02
+  usecase "UC03 Manter disciplinas" as UC03
+  usecase "UC04 Manter professores" as UC04
+  usecase "UC05 Manter alunos" as UC05
+  usecase "UC06 Gerar currículo do semestre\ne abrir período de matrículas" as UC06
+  usecase "UC07 Encerrar período de matrículas" as UC07
+  usecase "UC08 Consolidar turmas\n(ativa >= 3, cancelada < 3)" as UC08
+  usecase "UC09 Matricular-se em disciplinas\n(até 4 obrigatórias + 2 optativas)" as UC09
+  usecase "UC10 Cancelar matrícula\nem disciplina" as UC10
+  usecase "UC11 Consultar comprovante\ne cobranças do semestre" as UC11
+  usecase "UC12 Notificar sistema\nde cobranças (Outbox)" as UC12
+  usecase "UC13 Consultar alunos matriculados\npor disciplina" as UC13
+  usecase "UC14 Consultar auditoria\nde cobranças notificadas" as UC14
+}
+
+Usuario --> UC01
+Secretaria --> UC02
+Secretaria --> UC03
+Secretaria --> UC04
+Secretaria --> UC05
+Secretaria --> UC06
+Secretaria --> UC07
+Secretaria --> UC14
+
+Aluno --> UC09
+Aluno --> UC10
+Aluno --> UC11
+
+Professor --> UC13
+
+UC07 ..> UC08 : <<include>>
+UC08 ..> UC12 : <<include>>
+UC09 ..> UC12 : <<include>>
+UC10 ..> UC12 : <<include>>
+UC12 --> Cobranca
+@enduml

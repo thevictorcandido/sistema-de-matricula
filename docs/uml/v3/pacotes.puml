@@ -1,0 +1,63 @@
+@startuml pacotes
+title Sistema de Matrículas Universitárias - Diagrama de Pacotes, Visão Lógica (v3)
+skinparam shadowing false
+skinparam packageStyle folder
+
+package "Interface Web\n(frontend - React 19 + Vite 8) - View" as frontend {
+  package "pages" as pages
+  package "components" as components
+  package "routes" as routes
+  package "contexts" as contexts
+  package "services" as services
+  package "utils" as utils
+  package "styles" as styles
+}
+
+package "API de Gestão de Matrículas e Currículo\n(backend - br.com.matriculas - Spring Boot 4.0.9)" as backend {
+  package "application" as application
+  package "config" as config
+  package "controller" as controller
+  package "security" as security
+  package "service" as service
+  package "repository" as repository
+  package "model" as model
+  package "exception" as exception
+}
+
+database "MongoDB Atlas\n(Spring Data MongoDB 5)" as banco
+
+routes ..> pages
+routes ..> contexts
+pages ..> components
+pages ..> services
+pages ..> contexts
+pages ..> utils
+components ..> utils
+components ..> styles
+contexts ..> services
+
+services ..> controller : <<HTTP/JSON + Cookie HttpOnly>>
+
+application ..> config
+config ..> security
+config ..> repository
+controller ..> model
+controller ..> service
+controller ..> security
+controller ..> exception
+security ..> repository
+security ..> model
+service ..> repository
+service ..> model
+service ..> exception
+repository ..> model
+repository ..> banco : <<MongoDB Wire Protocol / BSON>>
+
+note bottom of config
+  config contém SecurityConfig, RelogioConfig,
+  MongoLocalConfig (perfil local em memória),
+  MongoAtlasConfig (MongoTransactionManager no Atlas),
+  MongoSchemaInitializer ($jsonSchema + índices)
+  e DadosIniciaisRunner.
+end note
+@enduml
