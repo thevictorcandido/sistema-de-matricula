@@ -1,0 +1,29 @@
+:root {
+  --ground: #f7f6f2;
+  --surface: #ffffff;
+  --raised: #f1efe9;
+  --active: #e7e4dc;
+  --border: #dedad0;
+  --rule: #ece9e1;
+  --control: #c2bdb0;
+  --text: #161817;
+  --muted: #575a58;
+  --accent: #1d5c46;
+  --accent-soft: #e5f2ec;
+  --positive: #166534;
+  --warning: #92400e;
+  --negative: #b42318;
+
+  --font-sans: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --btn-height: 34px;
+  --input-height: 40px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --btn-height: 44px;
+    --input-height: 44px;
+  }
+}
