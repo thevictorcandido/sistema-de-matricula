@@ -16,7 +16,7 @@ Este guia leva cerca de **5 minutos** e usa o plano **100% gratuito (M0 Sandbox)
 
 ## Passo 2: Criar usuário exclusivo do banco (menor privilégio)
 
-1. No menu lateral esquerdo, vá em **Security → Database Access**.
+1. No menu lateral esquerdo, vá em **SECURITY → Database & Network Access** (ou **Database Access** na interface anterior).
 2. Clique em **+ Add New Database User**.
 3. Escolha **Password**:
    - **Username:** `matriculas_app`
@@ -31,7 +31,7 @@ Este guia leva cerca de **5 minutos** e usa o plano **100% gratuito (M0 Sandbox)
 
 ## Passo 3: Liberar seu IP em Network Access
 
-1. No menu lateral esquerdo, vá em **Security → Network Access**.
+1. No mesmo menu **SECURITY → Database & Network Access**, abra a aba de acesso de rede (**IP Access List** / **Network Access**).
 2. Clique em **+ Add IP Address**.
 3. Clique em **Add Current IP Address** (para liberar o seu computador atual) e salve em **Confirm**.
    - *Dica para a apresentação na faculdade:* se apresentar no Wi-Fi da PUC Minas, adicione o IP da rede da sala antes de subir a API (ou, apenas durante a apresentação, libere temporariamente `0.0.0.0/0` e remova logo depois).
@@ -40,7 +40,7 @@ Este guia leva cerca de **5 minutos** e usa o plano **100% gratuito (M0 Sandbox)
 
 ## Passo 4: Copiar a Connection String (URI)
 
-1. Volte em **Deployment → Database** e clique no botão **Connect** do seu cluster.
+1. No menu lateral esquerdo, vá em **DATABASE → Clusters** e clique no botão **Connect** do seu cluster.
 2. Escolha **Drivers** → Driver **Java** (versão mais recente).
 3. Copie a string parecida com:
    ```text
@@ -80,7 +80,7 @@ Este guia leva cerca de **5 minutos** e usa o plano **100% gratuito (M0 Sandbox)
 
 ## Passo 6: Conferir as coleções reais no MongoDB Atlas
 
-No painel do Atlas, clique em **Database → Browse Collections** dentro do banco `matriculas`. Você verá automaticamente criadas pela API:
+No painel do Atlas, clique em **DATABASE → Data Explorer** e depois clique no botão **CONNECT** (ou na setinha `▸`) ao lado de `ClusterMatriculas` para expandir o banco `matriculas`. Você verá automaticamente criadas pela API:
 
 - `usuarios` (8 documentos iniciais com `_class`: `secretaria`, `professor`, `aluno` e `senhaHash` BCrypt)
 - `cursos` (`ESW` e `CCO`)

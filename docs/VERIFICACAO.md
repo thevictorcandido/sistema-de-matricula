@@ -35,7 +35,7 @@ Verificação realizada em **2026-12-07** sobre o Sistema de Matrículas Univers
 | Responsividade mobile (`390×844`) sem rolagem horizontal | Playwright cenário 6: `scrollWidth - clientWidth <= 0` nas 6 telas principais dos 3 perfis após correção de `1fr` para `minmax(0, 1fr)` nas grades CSS. | Passou |
 | Ausência de erros de console pós-login | Playwright cenários 3, 5 e 7: `console.error` e `pageerror` vazios (`[]`). | Passou |
 | Acessibilidade de ações repetidas | Botões de cancelamento no painel `4 + 2` possuem `aria-label` individual (`Cancelar matrícula em ESW201`), corrigido durante a verificação. | Passou |
-| Conexão ao vivo contra o cluster MongoDB Atlas | Pendente da criação do cluster M0 e preenchimento da `MONGODB_URI` no `backend/.env` por Victor (guia em [GUIA_MONGODB_ATLAS.md](GUIA_MONGODB_ATLAS.md)). | Não verificado |
+| Conexão ao vivo contra o cluster MongoDB Atlas | Verificado em 2026-12-07: `GET /api/health` respondeu `{"status":"UP","perfil":"atlas","banco":"matriculas"}`; login `secretaria` autenticado ao vivo no Atlas retornando 2 cursos, 1 semestre (`2027-1`) e 4 notificações de cobrança semeadas automaticamente. | Passou |
 | Publicação / domínio / HTTPS / SEO | Entrega acadêmica local via repositório GitHub, sem deploy em produção. | Não se aplica |
 
 ---
