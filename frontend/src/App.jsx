@@ -5,6 +5,7 @@ import AlunoComprovantePage from './pages/AlunoComprovantePage.jsx'
 import AlunoMatriculaPage from './pages/AlunoMatriculaPage.jsx'
 import EntrarPage from './pages/EntrarPage.jsx'
 import NaoEncontradoPage from './pages/NaoEncontradoPage.jsx'
+import ProfessorDisciplinasPage from './pages/ProfessorDisciplinasPage.jsx'
 import SecretariaCobrancasPage from './pages/SecretariaCobrancasPage.jsx'
 import SecretariaCurriculoPage from './pages/SecretariaCurriculoPage.jsx'
 import SecretariaCursosPage from './pages/SecretariaCursosPage.jsx'
@@ -16,15 +17,6 @@ function RedirecionamentoInicial() {
   if (carregando) return null
   if (!usuario) return <Navigate to="/entrar" replace />
   return <Navigate to={rotaInicialPorPerfil(usuario.perfil)} replace />
-}
-
-function AreaEmConstrucao({ titulo }) {
-  return (
-    <section>
-      <h1 style={{ margin: '0 0 6px', fontSize: '22px' }}>{titulo}</h1>
-      <p style={{ margin: 0, color: 'var(--muted)' }}>Módulo autenticado carregado.</p>
-    </section>
-  )
 }
 
 export default function App() {
@@ -61,7 +53,7 @@ export default function App() {
             path="/professor/disciplinas"
             element={
               <ProtectedRoute perfisPermitidos={['PROFESSOR']}>
-                <AreaEmConstrucao titulo="Minhas disciplinas" />
+                <ProfessorDisciplinasPage />
               </ProtectedRoute>
             }
           />
