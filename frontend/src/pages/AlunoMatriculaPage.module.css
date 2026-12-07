@@ -1,0 +1,19 @@
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 332px;
+  gap: 20px;
+  align-items: start;
+}
+
+.botoesOferta {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 980px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}

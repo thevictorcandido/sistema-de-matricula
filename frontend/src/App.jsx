@@ -1,8 +1,11 @@
 import { Navigate, Route, Routes } from 'react-router'
 import AppShell from './components/AppShell.jsx'
 import { AuthProvider, rotaInicialPorPerfil, useAuth } from './contexts/AuthContext.jsx'
+import AlunoComprovantePage from './pages/AlunoComprovantePage.jsx'
+import AlunoMatriculaPage from './pages/AlunoMatriculaPage.jsx'
 import EntrarPage from './pages/EntrarPage.jsx'
 import NaoEncontradoPage from './pages/NaoEncontradoPage.jsx'
+import SecretariaCobrancasPage from './pages/SecretariaCobrancasPage.jsx'
 import SecretariaCurriculoPage from './pages/SecretariaCurriculoPage.jsx'
 import SecretariaCursosPage from './pages/SecretariaCursosPage.jsx'
 import SecretariaUsuariosPage from './pages/SecretariaUsuariosPage.jsx'
@@ -42,7 +45,7 @@ export default function App() {
             path="/matricula"
             element={
               <ProtectedRoute perfisPermitidos={['ALUNO']}>
-                <AreaEmConstrucao titulo="Matrícula do semestre" />
+                <AlunoMatriculaPage />
               </ProtectedRoute>
             }
           />
@@ -50,7 +53,7 @@ export default function App() {
             path="/comprovante"
             element={
               <ProtectedRoute perfisPermitidos={['ALUNO']}>
-                <AreaEmConstrucao titulo="Comprovante e cobranças" />
+                <AlunoComprovantePage />
               </ProtectedRoute>
             }
           />
@@ -90,7 +93,7 @@ export default function App() {
             path="/secretaria/cobrancas"
             element={
               <ProtectedRoute perfisPermitidos={['SECRETARIA']}>
-                <AreaEmConstrucao titulo="Cobranças notificadas" />
+                <SecretariaCobrancasPage />
               </ProtectedRoute>
             }
           />
