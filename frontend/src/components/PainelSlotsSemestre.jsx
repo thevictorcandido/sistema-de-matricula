@@ -67,6 +67,7 @@ export default function PainelSlotsSemestre({
                 <button
                   type="button"
                   className={styles.btnCancelar}
+                  aria-label={`Cancelar matrícula em ${item.disciplinaCodigo}`}
                   disabled={ocupadoId === item.ofertaDisciplinaId}
                   onClick={() => aoCancelar(item.ofertaDisciplinaId)}
                 >
@@ -115,6 +116,7 @@ export default function PainelSlotsSemestre({
                 <button
                   type="button"
                   className={styles.btnCancelar}
+                  aria-label={`Cancelar matrícula em ${item.disciplinaCodigo}`}
                   disabled={ocupadoId === item.ofertaDisciplinaId}
                   onClick={() => aoCancelar(item.ofertaDisciplinaId)}
                 >

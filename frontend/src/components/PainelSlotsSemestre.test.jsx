@@ -44,8 +44,7 @@ describe('PainelSlotsSemestre', () => {
     expect(screen.getByText('COB-20271-ABCD1234')).toBeInTheDocument()
     expect(screen.getByText('2º espaço obrigatório disponível')).toBeInTheDocument()
 
-    const botoesCancelar = screen.getAllByRole('button', { name: 'Cancelar' })
-    await user.click(botoesCancelar[0])
+    await user.click(screen.getByRole('button', { name: 'Cancelar matrícula em ESW204' }))
     expect(aoCancelar).toHaveBeenCalledWith('of-1')
   })
 })

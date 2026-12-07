@@ -40,8 +40,12 @@
   color: var(--muted);
 }
 
+.grade > * {
+  min-width: 0;
+}
+
 @media (max-width: 900px) {
   .grade {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
