@@ -1,0 +1,114 @@
+.card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--surface);
+}
+
+.titulo {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.secao {
+  margin-top: 14px;
+}
+
+.cabecalhoSecao {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+}
+
+.slotOptativa {
+  background: var(--surface);
+  border-style: dashed;
+  border-color: #9c9688;
+}
+
+.slotCancelado {
+  background: #fee4e2;
+  border-color: #fecdca;
+}
+
+.slotVazio {
+  background: var(--raised);
+  border-style: dashed;
+  border-color: var(--control);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.info strong {
+  display: block;
+  font-size: 13px;
+}
+
+.info small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.btnCancelar {
+  border: none;
+  background: transparent;
+  color: var(--negative);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 28px;
+  padding: 0 4px;
+}
+
+.btnCancelar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rodapeCobranca {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.linhaResumo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.total {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+@media (pointer: coarse) {
+  .btnCancelar {
+    min-height: 44px;
+  }
+}
