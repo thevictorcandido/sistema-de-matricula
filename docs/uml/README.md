@@ -7,6 +7,15 @@ Cada revisão fica em uma pasta própria, sem sobrescrever as anteriores. Os arq
 | Versão | Data | Mudanças |
 |---|---|---|
 | [v1](v1) | 2026-12-07 | Modelos iniciais elaborados a partir do enunciado, orientados à persistência de documentos no MongoDB Atlas e à organização de pacotes da disciplina |
+| [v2](v2) | 2026-12-07 | Diagrama de classes alinhado ao modelo persistido da tarefa 2: atributo explícito `perfil` indexado em `Usuario`, métodos de atualização em `Curso`, `Disciplina`, `Professor` e `Aluno`, consolidação em `InscricaoSemestre` e geração de snapshot de cobrança |
+
+## v2
+
+Mudou o diagrama de classes. Casos de uso, histórias de usuário e pacotes permanecem os da `v1`.
+
+### Classes
+
+![Diagrama de classes v2](v2/classes.svg)
 
 ## v1
 
