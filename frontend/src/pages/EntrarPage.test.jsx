@@ -53,7 +53,7 @@ describe('EntrarPage', () => {
     await user.click(screen.getByRole('button', { name: 'Entrar' }))
 
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: 'Currículo e período' })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: /Currículo e período/i })).toBeInTheDocument()
     })
   })
 

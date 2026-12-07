@@ -1,0 +1,46 @@
+.wrap {
+  min-width: 132px;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.legenda {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.barra {
+  position: relative;
+  height: 6px;
+  background: var(--raised);
+  border-radius: 3px;
+}
+
+.preenchimento {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.aviso {
+  background: #b45309;
+}
+
+.lotada {
+  background: var(--text);
+}
+
+.marcaMinimo {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--text);
+  opacity: 0.55;
+}

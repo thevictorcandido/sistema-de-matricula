@@ -3,6 +3,9 @@ import AppShell from './components/AppShell.jsx'
 import { AuthProvider, rotaInicialPorPerfil, useAuth } from './contexts/AuthContext.jsx'
 import EntrarPage from './pages/EntrarPage.jsx'
 import NaoEncontradoPage from './pages/NaoEncontradoPage.jsx'
+import SecretariaCurriculoPage from './pages/SecretariaCurriculoPage.jsx'
+import SecretariaCursosPage from './pages/SecretariaCursosPage.jsx'
+import SecretariaUsuariosPage from './pages/SecretariaUsuariosPage.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
 
 function RedirecionamentoInicial() {
@@ -63,7 +66,7 @@ export default function App() {
             path="/secretaria/curriculo"
             element={
               <ProtectedRoute perfisPermitidos={['SECRETARIA']}>
-                <AreaEmConstrucao titulo="Currículo e período" />
+                <SecretariaCurriculoPage />
               </ProtectedRoute>
             }
           />
@@ -71,7 +74,7 @@ export default function App() {
             path="/secretaria/cursos"
             element={
               <ProtectedRoute perfisPermitidos={['SECRETARIA']}>
-                <AreaEmConstrucao titulo="Cursos e disciplinas" />
+                <SecretariaCursosPage />
               </ProtectedRoute>
             }
           />
@@ -79,7 +82,7 @@ export default function App() {
             path="/secretaria/usuarios"
             element={
               <ProtectedRoute perfisPermitidos={['SECRETARIA']}>
-                <AreaEmConstrucao titulo="Professores e alunos" />
+                <SecretariaUsuariosPage />
               </ProtectedRoute>
             }
           />
