@@ -12,8 +12,12 @@
   flex-wrap: wrap;
 }
 
+.grade > * {
+  min-width: 0;
+}
+
 @media (max-width: 980px) {
   .grade {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
