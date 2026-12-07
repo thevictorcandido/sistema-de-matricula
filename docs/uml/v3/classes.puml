@@ -1,0 +1,187 @@
+@startuml classes
+title Sistema de Matrículas Universitárias - Diagrama de Classes (v3)
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+
+abstract class Usuario <<document: usuarios>> {
+  - id: String
+  - login: String
+  - senhaHash: String
+  - nome: String
+  - email: String
+  - perfil: Perfil
+  + atualizarDadosBasicos(nome: String, email: String): void
+  + atualizarSenhaHash(novaSenhaHash: String): void
+}
+
+class Secretaria <<typeAlias: secretaria>> {
+  - setor: String
+}
+
+class Professor <<typeAlias: professor>> {
+  - registroFuncional: String
+  - titulacao: String
+  + atualizarDocente(nome: String, email: String, registro: String, titulacao: String): void
+}
+
+class Aluno <<typeAlias: aluno>> {
+  - matricula: String
+  - cursoId: String
+  + atualizarDiscente(nome: String, email: String, matricula: String, cursoId: String): void
+}
+
+class Curso <<document: cursos>> {
+  - id: String
+  - codigo: String
+  - nome: String
+  - creditosTotais: int
+  + atualizar(codigo: String, nome: String, creditosTotais: int): void
+}
+
+class Disciplina <<document: disciplinas>> {
+  - id: String
+  - codigo: String
+  - nome: String
+  - creditos: int
+  - valorMatricula: BigDecimal
+  - cursoId: String
+  - ativaCatalogo: boolean
+  + atualizar(codigo: String, nome: String, creditos: int, valor: BigDecimal, cursoId: String, ativa: boolean): void
+}
+
+class SemestreLetivo <<document: semestres>> {
+  - id: String
+  - codigo: String
+  - inicioMatricula: LocalDate
+  - fimMatricula: LocalDate
+  - status: StatusSemestre
+  + abrirMatriculas(): void
+  + encerrarMatriculas(): void
+  + aceitaAlteracaoMatricula(hoje: LocalDate): boolean
+}
+
+class OfertaDisciplina <<document: ofertas_disciplina>> {
+  - id: String
+  - semestreId: String
+  - disciplinaId: String
+  - cursoId: String
+  - professorId: String
+  - horario: String
+  - totalMatriculados: int
+  - minimoAlunos: int = 3
+  - maximoAlunos: int = 60
+  - status: StatusOferta
+  - versao: Long
+  + possuiVagaDisponivel(): boolean
+  + atingiuQuorumMinimo(): boolean
+  + consolidarNoEncerramento(): StatusOferta
+}
+
+class InscricaoSemestre <<document: inscricoes>> {
+  - id: String
+  - alunoId: String
+  - semestreId: String
+  - atualizadoEm: Instant
+  - versao: Long
+  + adicionarDisciplina(novoItem: ItemMatricula, instante: Instant): void
+  + cancelarDisciplina(ofertaDisciplinaId: String, instante: Instant): void
+  + consolidarItens(statusPorOferta: Map<String, StatusOferta>, instante: Instant): void
+  + contarAtivasPorTipo(tipo: TipoOpcao): long
+  + possuiDisciplinaAtiva(ofertaDisciplinaId: String): boolean
+  + calcularTotalCreditos(): int
+  + calcularValorPrevisto(): BigDecimal
+  + gerarItensCobraveis(): List<ItemCobranca>
+}
+
+class ItemMatricula <<embedded>> {
+  - ofertaDisciplinaId: String
+  - disciplinaCodigo: String
+  - disciplinaNome: String
+  - creditos: int
+  - valor: BigDecimal
+  - tipoOpcao: TipoOpcao
+  - status: StatusItemMatricula
+  - dataRegistro: Instant
+  + isAtiva(): boolean
+}
+
+class NotificacaoCobranca <<document: notificacoes_cobranca>> {
+  - id: String
+  - protocolo: String
+  - inscricaoId: String
+  - alunoId: String
+  - semestreId: String
+  - totalCreditos: int
+  - valorTotal: BigDecimal
+  - motivo: String
+  - status: StatusNotificacao
+  - criadaEm: Instant
+  - enviadaEm: Instant
+  + marcarEnviada(instante: Instant): void
+}
+
+class ItemCobranca <<embedded>> {
+  - disciplinaCodigo: String
+  - disciplinaNome: String
+  - creditos: int
+  - tipoOpcao: TipoOpcao
+  - valor: BigDecimal
+}
+
+enum Perfil {
+  SECRETARIA
+  PROFESSOR
+  ALUNO
+}
+
+enum StatusSemestre {
+  PLANEJADO
+  MATRICULAS_ABERTAS
+  ENCERRADO
+}
+
+enum StatusOferta {
+  ABERTA
+  LOTADA
+  ATIVA
+  CANCELADA
+}
+
+enum TipoOpcao {
+  OBRIGATORIA
+  OPTATIVA
+}
+
+enum StatusItemMatricula {
+  MATRICULADA
+  CANCELADA_PELO_ALUNO
+  CONFIRMADA
+  DISCIPLINA_CANCELADA
+}
+
+enum StatusNotificacao {
+  PENDENTE
+  ENVIADA
+  FALHA
+}
+
+Usuario <|-- Secretaria
+Usuario <|-- Professor
+Usuario <|-- Aluno
+
+Curso "1" <-- "0..*" Disciplina : pertence a (cursoId)
+Curso "1" <-- "0..*" Aluno : vinculado a (cursoId)
+
+SemestreLetivo "1" <-- "0..*" OfertaDisciplina : currículo de (semestreId)
+Disciplina "1" <-- "0..*" OfertaDisciplina : oferta de (disciplinaId)
+Professor "1" <-- "0..*" OfertaDisciplina : lecionada por (professorId)
+
+Aluno "1" <-- "0..*" InscricaoSemestre : inscrição de (alunoId)
+SemestreLetivo "1" <-- "0..*" InscricaoSemestre : referente a (semestreId)
+InscricaoSemestre "1" *-- "0..*" ItemMatricula : itens embutidos
+ItemMatricula "0..*" --> "1" OfertaDisciplina : referencia (ofertaDisciplinaId)
+
+InscricaoSemestre "1" <-- "1..*" NotificacaoCobranca : gera (inscricaoId)
+NotificacaoCobranca "1" *-- "0..*" ItemCobranca : snapshot cobrável
+@enduml
